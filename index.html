@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>منصة سيب الموحدة</title>
+<title>منصة SIIP الموحدة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,7 @@ label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}label.c
 .mb{display:none}
 @media(max-width:820px){.shell{grid-template-columns:1fr}.nav{position:fixed;top:0;bottom:0;right:0;width:78%;height:100%;z-index:40;transform:translateX(100%);transition:.2s}body.menu .nav{transform:none}.fg{grid-template-columns:1fr}main{padding:14px}.mb{display:inline-block}}
 </style>
+<link rel="icon" type="image/jpeg" href="./logo.jpeg">
 </head>
 <body>
 <div id="ld"></div>
@@ -65,7 +66,7 @@ label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}label.c
 <script>
 (()=>{'use strict';
 /* ================= الإعدادات ================= */
-const CFG={ENDPOINT:'https://script.google.com/macros/s/AKfycbyvijwvNJmlfx6VKuvt79gRTghT8ZWAdVJUQfiHuBjiSkdOhMlKJd2dFLPtMby9gBr7qg/exec',COMPANY:'شركة سيب',PER_MACHINE:4500};
+const CFG={ENDPOINT:'https://script.google.com/macros/s/AKfycbyvijwvNJmlfx6VKuvt79gRTghT8ZWAdVJUQfiHuBjiSkdOhMlKJd2dFLPtMby9gBr7qg/exec',COMPANY:'شركة SIIP',PER_MACHINE:4500};
 const ROLE_AR={ceo:'الرئيس التنفيذي',cto:'المدير التقني',hr:'مدير الموارد البشرية',employee:'موظف',applicant:'متقدم لوظيفة'};
 const GATE_Q=['خبرة عملية ٥ سنوات فأكثر في المجال','إتقان العربية والإنجليزية مهنياً','القدرة على المباشرة بدوام كامل خلال ٣٠ يوماً','الإقامة في المملكة أو إمكانية الانتقال إليها','قبول الشروط التعاقدية (استحقاق ٤ سنوات بمنحدر سنة)'];
 const DEFAULT_BUDGET=[{cat:'الرواتب والأجور',amount:1600000},{cat:'التأسيس والبنية التقنية',amount:800000},{cat:'العتاد والحساسات',amount:700000},{cat:'المبيعات والتسويق',amount:500000},{cat:'الامتثال والقانونية',amount:200000},{cat:'احتياطي',amount:200000}];
@@ -175,7 +176,7 @@ const FORMS={
   fields:[{k:'sprint',l:'الإصدار / السبرنت'},{k:'title',l:'المهمة',req:1,w:1},{k:'area',l:'المرحلة',t:'select',o:['العتاد','السحابة','لوحة التحكم','الذكاء الاصطناعي']},{k:'assignee',l:'المهندس'},{k:'repoUrl',l:'رابط GitHub',ltr:1},{k:'dueDate',l:'التسليم',t:'date'},{k:'progress',l:'الإنجاز %',t:'number'},{k:'status',l:'الحالة',t:'select',o:['لم تبدأ','قيد التنفيذ','مراجعة','مكتملة','متعثرة']}],
   cols:[['الإصدار',r=>esc(r.sprint)],['المهمة',r=>esc(r.title)],['المرحلة',r=>esc(r.area)],['المهندس',r=>esc(r.assignee)],['الكود',r=>link(r.repoUrl)],['التسليم',r=>r.dueDate],['الإنجاز',r=>`<div style="min-width:90px">${bar([r.progress])}<small class="mut">${fmt(r.progress)}%</small></div>`],['الحالة',r=>tag(r.status)]]},
  tech_incidents:{label:'بلاغ',p:'INC',defaults:()=>({date:today(),severity:'متوسط',category:'عطل تقني',status:'مفتوح'}),
-  fields:[{k:'date',l:'التاريخ',t:'date'},{k:'client',l:'العميل / الموقع'},{k:'severity',l:'الخطورة',t:'select',o:['حرج','مرتفع','متوسط','منخفض']},{k:'category',l:'التصنيف',t:'select',o:['عطل تقني','أمن سيبراني (OT)','اتصال','بيانات']},{k:'summary',l:'الملخص',t:'area'},{k:'rootCause',l:'السبب الجذري',t:'area'},{k:'resolution',l:'الإجراء التصحيحي',t:'area'},{k:'status',l:'الحالة',t:'select',o:['مفتوح','قيد المعالجة','مغلق']},{k:'owner',l:'المسؤول'}],
+  fields:[{k:'date',l:'التاريخ',t:'date'},{k:'client',l:'العميل / الموقع'},{k:'severity',l:'الخطورة',t:'select',o:['حرج','مرتفع','متوسط','منخفض']},{k:'category',l:'التصنيف',t:'select',o:['عطل تقني','أمن SIIPراني (OT)','اتصال','بيانات']},{k:'summary',l:'الملخص',t:'area'},{k:'rootCause',l:'السبب الجذري',t:'area'},{k:'resolution',l:'الإجراء التصحيحي',t:'area'},{k:'status',l:'الحالة',t:'select',o:['مفتوح','قيد المعالجة','مغلق']},{k:'owner',l:'المسؤول'}],
   cols:[['التاريخ',r=>r.date],['الموقع',r=>esc(r.client)],['الخطورة',r=>tag(r.severity)],['التصنيف',r=>esc(r.category)],['الملخص',r=>esc(r.summary)],['السبب الجذري',r=>esc(r.rootCause)],['الإجراء',r=>esc(r.resolution)],['الحالة',r=>sel('tech_incidents',r.id,'status',['مفتوح','قيد المعالجة','مغلق'],r.status)]]},
  cloud_costs:{label:'فاتورة سحابية',p:'CLD',defaults:()=>({month:today().slice(0,7),service:'استضافة'}),
   fields:[{k:'month',l:'الشهر',t:'month'},{k:'provider',l:'المزوّد (AWS / Azure ...)'},{k:'service',l:'الخدمة',t:'select',o:['استضافة','قاعدة بيانات زمنية','ذكاء اصطناعي','شرائح اتصال','أخرى']},{k:'amount',l:'المبلغ (ر.س)',t:'number'},{k:'notes',l:'ملاحظات',t:'area'}],
@@ -242,7 +243,7 @@ function pTDash(){
 }
 const pTIot=()=>head('إدارة الحساسات والبوابات الميدانية')+card('الأجهزة',crudTable('iot_devices',T('iot_devices')),addBtn('iot_devices'));
 const pTSprints=()=>head('خارطة التطوير والمهام الهندسية')+card('المهام',crudTable('tech_sprints',T('tech_sprints')),addBtn('tech_sprints'));
-const pTInc=()=>head('بلاغات الأعطال والأمن السيبراني')+card('البلاغات',crudTable('tech_incidents',T('tech_incidents').slice().sort((a,b)=>String(b.date).localeCompare(a.date))),addBtn('tech_incidents'));
+const pTInc=()=>head('بلاغات الأعطال والأمن الSIIPراني')+card('البلاغات',crudTable('tech_incidents',T('tech_incidents').slice().sort((a,b)=>String(b.date).localeCompare(a.date))),addBtn('tech_incidents'));
 function pTCloud(){return head('تكاليف البنية السحابية والتقنية')+card('الفواتير',crudTable('cloud_costs',T('cloud_costs'),r=>r.postedToFinance?'':btn('post|'+esc(r.id),'ترحيل للمالية','sm pri')),addBtn('cloud_costs'))}
 function pTEval(){
   const cs=T('candidates').filter(c=>c.verdict==='اجتياز'),isCto=S.user.role==='cto';
@@ -337,11 +338,11 @@ const navFor=()=>NAV.filter(n=>n[2].includes(S.user.role));
 function shell(content,nav){
   let g='',h='';
   if(nav)navFor().forEach(n=>{if(n[3]!==g){g=n[3];h+=`<div class="ng">${g}</div>`}h+=`<a class="${S.page===n[0]?'on':''}" data-a="go|${n[0]}">${n[1]}</a>`});
-  return `<div class="shell"><aside class="nav"><div class="brand">${CFG.COMPANY}</div>${h}<div class="me"><b>${esc(S.user.name)}</b><br>${esc(ROLE_AR[S.user.role])}<br><br>${btn('refresh','تحديث البيانات','sm')} ${btn('logout','خروج','sm bad')}</div></aside><main>${nav?`<button class="btn mb" data-a="menu" style="margin-bottom:10px">☰ القائمة</button>`:''}${content}</main></div>`;
+  return `<div class="shell"><aside class="nav"><div class="brand"><img src="./logo.jpeg" alt="SIIP" style="height:34px;width:auto;vertical-align:middle;margin-left:8px;border-radius:6px;">${CFG.COMPANY}</div>${h}<div class="me"><b>${esc(S.user.name)}</b><br>${esc(ROLE_AR[S.user.role])}<br><br>${btn('refresh','تحديث البيانات','sm')} ${btn('logout','خروج','sm bad')}</div></aside><main>${nav?`<button class="btn mb" data-a="menu" style="margin-bottom:10px">☰ القائمة</button>`:''}${content}</main></div>`;
 }
 function render(){
   const app=$('#app');
-  if(!S.user){app.innerHTML=`<form class="login" id="lf"><h2>${CFG.COMPANY}</h2><p class="mut">منصة سيب الموحدة — تسجيل الدخول</p><div class="fg1"><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="username" dir="ltr"></label><label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" dir="ltr"></label><button class="btn pri" type="submit">دخول</button></div></form>`;return}
+  if(!S.user){app.innerHTML=`<form class="login" id="lf"><h2><img src="./logo.jpeg" alt="SIIP" style="height:44px;width:auto;vertical-align:middle;margin-left:10px;border-radius:8px;">${CFG.COMPANY}</h2><p class="mut">منصة SIIP الموحدة — تسجيل الدخول</p><div class="fg1"><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="username" dir="ltr"></label><label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" dir="ltr"></label><button class="btn pri" type="submit">دخول</button></div></form>`;return}
   if(S.user.mustChange){app.innerHTML=shell(head('تغيير كلمة المرور')+pwCard(true),false);return}
   const nav=navFor();if(!nav.some(n=>n[0]===S.page))S.page=nav[0][0];
   const n=nav.find(x=>x[0]===S.page);
@@ -368,7 +369,7 @@ const A={
  editRound(){openForm('جولة التمويل',[{k:'roundTarget',l:'هدف الجولة (ر.س)',t:'number'},{k:'valuation',l:'التقييم (ر.س)',t:'number'}],{roundTarget:getSet('roundTarget',4000000),valuation:getSet('valuation',20000000)},async v=>{await putSet('roundTarget',v.roundTarget);await putSet('valuation',v.valuation)})},
  editCap(){openForm('سقف التكلفة السحابية الشهري',[{k:'cloudCap',l:'السقف (ر.س)',t:'number'}],{cloudCap:getSet('cloudCap',0)},v=>putSet('cloudCap',v.cloudCap))},
  printFin(){const f=fin(),bud=getSet('budget',DEFAULT_BUDGET),exp=T('transactions').filter(t=>t.type==='مصروف');
-  printHTML('التقرير المالي',`<h1>${CFG.COMPANY} — التقرير المالي</h1><p class="meta">بتاريخ ${today()}</p><table><tr><th>الرصيد الافتتاحي</th><td>${money(f.opening)}</td><th>الإيرادات</th><td>${money(f.inc)}</td></tr><tr><th>المصروفات</th><td>${money(f.exp)}</td><th>رصيد الخزينة</th><td>${money(f.cash)}</td></tr></table><h3>الميزانية مقابل المنصرف</h3><table><tr><th>البند</th><th>الميزانية</th><th>المنصرف</th></tr>${bud.map(b=>`<tr><td>${esc(b.cat)}</td><td>${money(b.amount)}</td><td>${money(sum(exp.filter(t=>t.category===b.cat),'amount'))}</td></tr>`).join('')}</table><h3>الحركات</h3><table><tr><th>التاريخ</th><th>النوع</th><th>البند</th><th>الوصف</th><th>المبلغ</th></tr>${T('transactions').map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${esc(t.category)}</td><td>${esc(t.desc)}</td><td>${money(t.amount)}</td></tr>`).join('')}</table>`)},
+  printHTML('التقرير المالي',`<h1><img src="${new URL('logo.jpeg',location.href).href}" style="height:40px;width:auto;vertical-align:middle;margin-left:10px;border-radius:6px;">${CFG.COMPANY} — التقرير المالي</h1><p class="meta">بتاريخ ${today()}</p><table><tr><th>الرصيد الافتتاحي</th><td>${money(f.opening)}</td><th>الإيرادات</th><td>${money(f.inc)}</td></tr><tr><th>المصروفات</th><td>${money(f.exp)}</td><th>رصيد الخزينة</th><td>${money(f.cash)}</td></tr></table><h3>الميزانية مقابل المنصرف</h3><table><tr><th>البند</th><th>الميزانية</th><th>المنصرف</th></tr>${bud.map(b=>`<tr><td>${esc(b.cat)}</td><td>${money(b.amount)}</td><td>${money(sum(exp.filter(t=>t.category===b.cat),'amount'))}</td></tr>`).join('')}</table><h3>الحركات</h3><table><tr><th>التاريخ</th><th>النوع</th><th>البند</th><th>الوصف</th><th>المبلغ</th></tr>${T('transactions').map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${esc(t.category)}</td><td>${esc(t.desc)}</td><td>${money(t.amount)}</td></tr>`).join('')}</table>`)},
  /* العروض */
  newOffer(){A.editOffer()},
  editOffer(id){
@@ -381,7 +382,7 @@ const A={
    await saveOffer(row,c)});
  },
  sendOffer(id){const o=byId('offers',id);run(async()=>{await saveOffer(Object.assign({},o,{status:'مرسل للمرشح'}),byId('candidates',o.candidateId));toast('تم إرسال العرض')})},
- printOffer(id){const o=byId('offers',id);printHTML('عرض وظيفي',`<h1>${CFG.COMPANY} — عرض وظيفي رسمي</h1><p>السيد/ة <b>${esc(o.candidateName)}</b> المحترم/ة،</p><p>يسرّنا أن نعرض عليكم الانضمام إلى ${CFG.COMPANY} بوظيفة <b>${esc(o.title)}</b> وفق الشروط التالية:</p><table><tr><th>الراتب الأساسي الشهري</th><td>${money(o.salary)}</td></tr><tr><th>بدل السكن الشهري</th><td>${money(o.housing)}</td></tr><tr><th>التأمين الطبي</th><td>${esc(o.insurance)||'—'}</td></tr><tr><th>حصة الأسهم</th><td>${o.equity}% — تُستحق على ٤ سنوات بمنحدر (Cliff) سنة واحدة</td></tr><tr><th>تاريخ المباشرة</th><td>${o.startDate}</td></tr></table><p>هذا العرض خاضع لاستكمال إجراءات التعيين ونظام العمل المعمول به.</p><div class="sig"><div>الرئيس التنفيذي<br><br>.....................</div><div>موافقة المرشح<br><br>.....................</div></div>`)},
+ printOffer(id){const o=byId('offers',id);printHTML('عرض وظيفي',`<h1><img src="${new URL('logo.jpeg',location.href).href}" style="height:40px;width:auto;vertical-align:middle;margin-left:10px;border-radius:6px;">${CFG.COMPANY} — عرض وظيفي رسمي</h1><p>السيد/ة <b>${esc(o.candidateName)}</b> المحترم/ة،</p><p>يسرّنا أن نعرض عليكم الانضمام إلى ${CFG.COMPANY} بوظيفة <b>${esc(o.title)}</b> وفق الشروط التالية:</p><table><tr><th>الراتب الأساسي الشهري</th><td>${money(o.salary)}</td></tr><tr><th>بدل السكن الشهري</th><td>${money(o.housing)}</td></tr><tr><th>التأمين الطبي</th><td>${esc(o.insurance)||'—'}</td></tr><tr><th>حصة الأسهم</th><td>${o.equity}% — تُستحق على ٤ سنوات بمنحدر (Cliff) سنة واحدة</td></tr><tr><th>تاريخ المباشرة</th><td>${o.startDate}</td></tr></table><p>هذا العرض خاضع لاستكمال إجراءات التعيين ونظام العمل المعمول به.</p><div class="sig"><div>الرئيس التنفيذي<br><br>.....................</div><div>موافقة المرشح<br><br>.....................</div></div>`)},
  /* المرشحون */
  newCand(){A.editCand()},
  editCand(id){
@@ -409,10 +410,10 @@ const A={
  payOk(id){run(async()=>{await api('payroll_approve',{id});toast('تم الاعتماد')})},
  payPost(id){if(!confirm('ترحيل المسيّر كمصروف في المالية؟'))return;run(async()=>{await api('payroll_post',{id});toast('تم الترحيل')})},
  viewPay(id){const p=byId('payrolls',id);let it=[];try{it=JSON.parse(p.itemsJson)}catch(e){}
-  const html=`<h1>${CFG.COMPANY} — مسيّر رواتب ${esc(p.month)}</h1><p class="meta">الحالة: ${esc(p.status)}</p><table><tr><th>الموظف</th><th>الأساسي</th><th>السكن</th><th>النقل</th><th>الإجمالي</th><th>الحسميات</th><th>السلف</th><th>الصافي</th></tr>${it.map(i=>`<tr><td>${esc(i.name)}</td><td>${fmt(i.basic)}</td><td>${fmt(i.housing)}</td><td>${fmt(i.transport)}</td><td>${fmt(i.gross)}</td><td>${fmt(i.deductions)}</td><td>${fmt(i.advance)}</td><td>${fmt(i.net)}</td></tr>`).join('')}<tr><th colspan="4">الإجمالي</th><th>${fmt(p.grossTotal)}</th><th></th><th>${fmt(p.advancesTotal)}</th><th>${fmt(p.netTotal)}</th></tr></table><div class="sig"><div>مدير الموارد البشرية</div><div>الرئيس التنفيذي</div></div>`;
+  const html=`<h1><img src="${new URL('logo.jpeg',location.href).href}" style="height:40px;width:auto;vertical-align:middle;margin-left:10px;border-radius:6px;">${CFG.COMPANY} — مسيّر رواتب ${esc(p.month)}</h1><p class="meta">الحالة: ${esc(p.status)}</p><table><tr><th>الموظف</th><th>الأساسي</th><th>السكن</th><th>النقل</th><th>الإجمالي</th><th>الحسميات</th><th>السلف</th><th>الصافي</th></tr>${it.map(i=>`<tr><td>${esc(i.name)}</td><td>${fmt(i.basic)}</td><td>${fmt(i.housing)}</td><td>${fmt(i.transport)}</td><td>${fmt(i.gross)}</td><td>${fmt(i.deductions)}</td><td>${fmt(i.advance)}</td><td>${fmt(i.net)}</td></tr>`).join('')}<tr><th colspan="4">الإجمالي</th><th>${fmt(p.grossTotal)}</th><th></th><th>${fmt(p.advancesTotal)}</th><th>${fmt(p.netTotal)}</th></tr></table><div class="sig"><div>مدير الموارد البشرية</div><div>الرئيس التنفيذي</div></div>`;
   printHTML('مسيّر رواتب',html)},
  slip(month){const s=slips().find(x=>x.month===month);if(!s)return;const x=s.x;printHTML('قسيمة راتب',`<h1>${CFG.COMPANY} — قسيمة راتب ${esc(month)}</h1><p>الموظف: <b>${esc(x.name)}</b></p><table><tr><th>الأساسي</th><td>${money(x.basic)}</td></tr><tr><th>بدل السكن</th><td>${money(x.housing)}</td></tr><tr><th>بدل النقل</th><td>${money(x.transport)}</td></tr><tr><th>الإجمالي</th><td>${money(x.gross)}</td></tr><tr><th>الحسميات</th><td>${money(x.deductions)}</td></tr><tr><th>السلف</th><td>${money(x.advance)}</td></tr><tr><th>الصافي</th><td><b>${money(x.net)}</b></td></tr></table>`)},
- salLetter(id){const e=byId('employees',id);if(!e)return;const g=e.basic+e.housing+e.transport;printHTML('خطاب تعريف بالراتب',`<h1>${CFG.COMPANY} — خطاب تعريف بالراتب</h1><p class="meta">التاريخ: ${today()} · الرقم الوظيفي: ${esc(e.id)}</p><p>إلى من يهمه الأمر،</p><p>نفيد بأن السيد/ة <b>${esc(e.name)}</b> يعمل لدينا بوظيفة <b>${esc(e.title)}</b>${e.dept?' في '+esc(e.dept):''} بموجب عقد (${esc(e.contract)}) منذ تاريخ ${esc(e.joinDate)}، وهو/هي على رأس العمل حتى تاريخه، ويتقاضى الراتب التالي:</p><table><tr><th>الراتب الأساسي</th><td>${money(e.basic)}</td></tr><tr><th>بدل السكن</th><td>${money(e.housing)}</td></tr><tr><th>بدل النقل</th><td>${money(e.transport)}</td></tr><tr><th>إجمالي الراتب الشهري</th><td><b>${money(g)}</b></td></tr></table><p>أُعطي هذا الخطاب بناءً على طلبه/ها دون أدنى مسؤولية على الشركة تجاه أي جهة.</p><div class="sig"><div>مدير الموارد البشرية<br><br>.....................</div><div>ختم الشركة</div></div>`)},
+ salLetter(id){const e=byId('employees',id);if(!e)return;const g=e.basic+e.housing+e.transport;printHTML('خطاب تعريف بالراتب',`<h1><img src="${new URL('logo.jpeg',location.href).href}" style="height:40px;width:auto;vertical-align:middle;margin-left:10px;border-radius:6px;">${CFG.COMPANY} — خطاب تعريف بالراتب</h1><p class="meta">التاريخ: ${today()} · الرقم الوظيفي: ${esc(e.id)}</p><p>إلى من يهمه الأمر،</p><p>نفيد بأن السيد/ة <b>${esc(e.name)}</b> يعمل لدينا بوظيفة <b>${esc(e.title)}</b>${e.dept?' في '+esc(e.dept):''} بموجب عقد (${esc(e.contract)}) منذ تاريخ ${esc(e.joinDate)}، وهو/هي على رأس العمل حتى تاريخه، ويتقاضى الراتب التالي:</p><table><tr><th>الراتب الأساسي</th><td>${money(e.basic)}</td></tr><tr><th>بدل السكن</th><td>${money(e.housing)}</td></tr><tr><th>بدل النقل</th><td>${money(e.transport)}</td></tr><tr><th>إجمالي الراتب الشهري</th><td><b>${money(g)}</b></td></tr></table><p>أُعطي هذا الخطاب بناءً على طلبه/ها دون أدنى مسؤولية على الشركة تجاه أي جهة.</p><div class="sig"><div>مدير الموارد البشرية<br><br>.....................</div><div>ختم الشركة</div></div>`)},
  /* المتقدم */
  submitTask(){const c=myCand();openForm('تسليم المهمة العملية',[{k:'taskUrl',l:'رابط الملف (Google Drive أو GitHub — https)',ltr:1,req:1,w:1},{k:'sol',l:'ملخص الحل',t:'area',r:5},{k:'plan',l:'خطة أول ٩٠ يوماً',t:'area',r:5}],{taskUrl:c.taskUrl},async v=>{
    if(!v.sol||!v.plan)throw new Error('اكتب ملخص الحل وخطة ٩٠ يوماً');
