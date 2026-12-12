@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>منصة سيب الموحدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d11;--card:#17171d;--card2:#1f1f27;--line:#2c2c36;--ink:#f4f4f0;--mut:#9b9ba8;--acc:#7cf0c0;--acc2:#5aa9ff;--bad:#ff6b6b;--warn:#ffc857;--ok:#5ee09a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif}
+a{color:var(--acc2)}h2{margin:0;font-size:22px}.mut{color:var(--mut)}
+#ld{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--acc),transparent);background-size:200% 100%;animation:ld 1s linear infinite;display:none;z-index:99}
+body.busy #ld{display:block}@keyframes ld{to{background-position:-200% 0}}
+.login{max-width:380px;margin:12vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.fg1{display:grid;gap:12px}.login h2{margin-bottom:4px}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.nav{background:var(--card);border-inline-end:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.nav .brand{font-weight:700;font-size:18px;padding:4px 10px 10px}
+.nav a{display:block;padding:9px 12px;border-radius:10px;color:var(--mut);cursor:pointer}
+.nav a.on,.nav a:hover{background:var(--card2);color:var(--ink)}
+.ng{font-size:12px;color:var(--mut);margin:14px 10px 4px}
+.me{margin-top:18px;padding:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+main{padding:22px;min-width:0}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}
+.grid{display:grid;gap:12px;margin-bottom:14px}.k{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.kpi:hover{border-color:var(--acc)}.kpi span{color:var(--mut);font-size:13px}.kpi b{font-size:22px}.kpi small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.ch h3{margin:0;font-size:16px}
+.tw{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--mut);font-weight:500;text-align:start;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.acts{white-space:nowrap}.acts .btn{margin-inline-end:4px;margin-bottom:3px}
+.empty{text-align:center;color:var(--mut);padding:18px}
+.btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);color:#07140e;border-color:var(--acc);font-weight:700}
+.btn.sm{padding:3px 10px;font-size:13px}.btn.bad{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;background:#2a2a33;color:var(--mut);white-space:nowrap}
+.tag.ok{background:#12372a;color:var(--ok)}.tag.warn{background:#3b3216;color:var(--warn)}.tag.bad{background:#3d1b1f;color:var(--bad)}
+.pb{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;display:flex}.pb i{display:block;height:100%;background:var(--acc)}.pb i.b{background:var(--acc2)}.pb i.w{background:var(--bad)}
+input,select,textarea{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
+td select{padding:3px 6px;width:auto}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}label.chk input{width:auto}
+.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.md{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(580px,100%);max-height:90vh;overflow:auto}
+.md h3{margin-top:0}.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg .w{grid-column:1/-1}.fa{display:flex;gap:8px;margin-top:14px}
+.cred{font-family:monospace;font-size:18px;background:var(--card2);padding:10px;border-radius:10px;direction:ltr;text-align:center;user-select:all;margin:8px 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.steps span{padding:6px 12px;border-radius:99px;background:var(--card2);color:var(--mut);font-size:13px}.steps span.d{background:#12372a;color:var(--ok)}.steps span.c{background:var(--acc);color:#07140e;font-weight:700}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px}.kv dt{color:var(--mut)}.kv dd{margin:0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px}
+#toast div{background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:12px}#toast .err{border-color:var(--bad);color:var(--bad)}#toast .ok{border-color:var(--ok)}
+.mb{display:none}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.nav{position:fixed;top:0;bottom:0;right:0;width:78%;height:100%;z-index:40;transform:translateX(100%);transition:.2s}body.menu .nav{transform:none}.fg{grid-template-columns:1fr}main{padding:14px}.mb{display:inline-block}}
+</style>
+</head>
+<body>
+<div id="ld"></div>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<script>
+(()=>{'use strict';
+/* ================= الإعدادات ================= */
+const CFG={ENDPOINT:'https://script.google.com/macros/s/AKfycbyvijwvNJmlfx6VKuvt79gRTghT8ZWAdVJUQfiHuBjiSkdOhMlKJd2dFLPtMby9gBr7qg/exec',COMPANY:'شركة سيب',PER_MACHINE:4500};
+const ROLE_AR={ceo:'الرئيس التنفيذي',cto:'المدير التقني',hr:'مدير الموارد البشرية',employee:'موظف',applicant:'متقدم لوظيفة'};
+const GATE_Q=['خبرة عملية ٥ سنوات فأكثر في المجال','إتقان العربية والإنجليزية مهنياً','القدرة على المباشرة بدوام كامل خلال ٣٠ يوماً','الإقامة في المملكة أو إمكانية الانتقال إليها','قبول الشروط التعاقدية (استحقاق ٤ سنوات بمنحدر سنة)'];
+const DEFAULT_BUDGET=[{cat:'الرواتب والأجور',amount:1600000},{cat:'التأسيس والبنية التقنية',amount:800000},{cat:'العتاد والحساسات',amount:700000},{cat:'المبيعات والتسويق',amount:500000},{cat:'الامتثال والقانونية',amount:200000},{cat:'احتياطي',amount:200000}];
+const ST_CAND=['فرز أولي','مطلوب المهمة العملية','مراجعة تقنية','عرض وظيفي','نعتذر عن عدم القبول','تم التعيين'];
+const ST_INV=['تواصل أولي','اجتماع','مراجعة العرض','فحص نافٍ للجهالة','ملتزم','تم التحويل','معتذر'];
+const ST_DEAL=['تواصل أولي','عرض/تجربة ميدانية','تجربة مدفوعة','تفاوض','عقد سنوي','خسارة'];
+const OFFER_ST=['مسودة','مرسل للمرشح'];
+const IOT_ST=['متصل','تنبيه صيانة','منقطع','صيانة مجدولة'];
+
+/* ================= أدوات ================= */
+const S={token:null,user:null,db:{},page:'',pend:0,flt:{}};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const money=n=>fmt(n)+' ر.س';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=p=>p+'-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+const sum=(a,f)=>a.reduce((s,x)=>s+(Number(typeof f==='function'?f(x):x[f])||0),0);
+const lc=s=>String(s||'').trim().toLowerCase();
+const T=k=>S.db[k]||[];
+const mine=k=>T(k).filter(r=>lc(r.email)===lc(S.user.email));
+const idOf=k=>k==='settings'?'key':'id';
+const byId=(k,id)=>T(k).find(r=>String(r[idOf(k)])===String(id));
+const TAGS={bad:['منقطع','مرفوض','مستبعد','عدم','رفض','معتذر','حرج','خسارة','موقوف','نعتذر','اعتذار','متعثرة','منتهي','غائب'],ok:['متصل','معتمد','نشط','اجتياز','قبول','مقبول','مغلق','منفذ','مكتملة','تم التحويل','حاضر','مرحّل','عقد سنوي','تم التعيين','إيراد'],warn:['قيد','معلّق','احتياط','مراجعة','تنبيه','مسودة','ملتزم','مفتوح','مرسل','مطلوب','مرتفع','مجدولة','تجربة','تفاوض','تعديل']};
+function tag(t){t=String(t==null?'':t);if(!t)return '';const c=Object.keys(TAGS).find(k=>TAGS[k].some(w=>t.includes(w)))||'';return `<span class="tag ${c}">${esc(t)}</span>`}
+const btn=(a,l,c='')=>`<button class="btn ${c}" data-a="${a}">${l}</button>`;
+const card=(t,b,tools='')=>`<section class="card"><div class="ch"><h3>${t}</h3><div>${tools}</div></div>${b}</section>`;
+const kpi=(l,v,s,go)=>`<div class="kpi"${go?` data-a="go|${go}"`:''}><span>${l}</span><b>${v}</b><small>${s||'&nbsp;'}</small></div>`;
+const head=(t,tools='')=>`<div class="top"><h2>${t}</h2><div>${tools}</div></div>`;
+const bar=(...p)=>`<div class="pb">${p.map(([v,c])=>`<i class="${c||''}" style="width:${Math.max(0,Math.min(100,v))}%"></i>`).join('')}</div>`;
+const tbl=(heads,rows)=>`<div class="tw"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')||`<tr><td colspan="${heads.length}" class="empty">لا توجد بيانات</td></tr>`}</tbody></table></div>`;
+const tr=cells=>`<tr>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
+const link=u=>u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`:'—';
+const sel=(key,id,field,opts,val)=>`<select data-c="set|${key}|${esc(id)}|${field}">${opts.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+function toast(m,k){const t=document.createElement('div');t.className=k||'ok';t.textContent=m;$('#toast').appendChild(t);setTimeout(()=>t.remove(),k==='err'?6000:2800)}
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+
+/* ================= الاتصال بالخادم ================= */
+function applyChanges(c){if(!c)return;Object.keys(c.up||{}).forEach(k=>{const arr=S.db[k]||(S.db[k]=[]),ic=idOf(k);c.up[k].forEach(r=>{const i=arr.findIndex(x=>String(x[ic])===String(r[ic]));if(i>-1)arr[i]=r;else arr.push(r)})});
+Object.keys(c.rm||{}).forEach(k=>{if(S.db[k])S.db[k]=S.db[k].filter(x=>!c.rm[k].includes(String(x[idOf(k)])))})}
+async function api(action,payload={}){
+  if(CFG.ENDPOINT.includes('PUT_YOUR'))throw new Error('لم يُضبط رابط الخادم: عدّل CFG.ENDPOINT في أعلى ملف index.html');
+  S.pend++;document.body.classList.add('busy');
+  try{
+    const res=await fetch(CFG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:S.token},payload))});
+    const j=await res.json();
+    if(!j.ok){if(j.code==='auth')logout(true);throw new Error(j.error||'خطأ غير معروف')}
+    if(j.changes)applyChanges(j.changes);
+    return j;
+  }finally{S.pend--;if(!S.pend)document.body.classList.remove('busy')}
+}
+const save=(key,row)=>api('save',{key,row});
+const getSet=(k,d)=>{const r=T('settings').find(x=>x.key===k);if(!r)return d;try{return JSON.parse(r.valueJson)}catch(e){return d}};
+const putSet=(k,v)=>save('settings',{key:k,valueJson:JSON.stringify(v)});
+async function pull(){const j=await api('pull');S.db=j.data||{}}
+function persist(){sessionStorage.setItem('siip_t',S.token);sessionStorage.setItem('siip_u',JSON.stringify(S.user))}
+function logout(expired){S.token=null;S.user=null;S.db={};sessionStorage.clear();document.body.classList.remove('menu');closeModal();render();if(expired)toast('انتهت الجلسة، سجّل الدخول مجدداً','err')}
+
+/* ================= النماذج والنوافذ ================= */
+function fld(f,v){
+  const w=(f.t==='area'||f.t==='check'||f.w)?' w':'';
+  if(f.t==='select'){const o=typeof f.o==='function'?f.o():f.o;return `<label class="${w}">${f.l}<select name="${f.k}">${o.map(x=>{const [ov,ol]=Array.isArray(x)?x:[x,x];return `<option value="${esc(ov)}"${String(ov)===String(v==null?'':v)?' selected':''}>${esc(ol)}</option>`}).join('')}</select></label>`}
+  if(f.t==='area')return `<label class="w">${f.l}<textarea name="${f.k}" rows="${f.r||3}">${esc(v)}</textarea></label>`;
+  if(f.t==='check')return `<label class="chk w"><input type="checkbox" name="${f.k}"${v===true||v==='true'?' checked':''}> ${f.l}</label>`;
+  return `<label class="${w}">${f.l}<input name="${f.k}" type="${f.t||'text'}" value="${esc(v==null?'':v)}"${f.t==='number'?' step="any"':''}${f.req?' required':''}${f.ltr?' dir="ltr"':''}></label>`;
+}
+function readForm(form,fields){const o={};fields.forEach(f=>{const el=form.elements[f.k];if(!el)return;o[f.k]=f.t==='check'?el.checked:f.t==='number'?Number(el.value||0):el.value.trim()});return o}
+function openForm(title,fields,vals,onSubmit,ok){
+  vals=vals||{};
+  $('#modal').innerHTML=`<div class="ov" data-a="ovClose"><div class="md"><h3>${title}</h3><form id="mf" autocomplete="off"><div class="fg">${fields.map(f=>fld(f,vals[f.k])).join('')}</div><div class="fa"><button class="btn pri" type="submit">${ok||'حفظ'}</button><button type="button" class="btn" data-a="closeModal">إلغاء</button></div></form></div></div>`;
+  const form=$('#mf');
+  form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;
+    try{await onSubmit(readForm(form,fields));closeModal();render()}catch(err){toast(err.message,'err');b.disabled=false}};
+}
+function showModal(html){$('#modal').innerHTML=`<div class="ov" data-a="ovClose"><div class="md">${html}<div class="fa"><button class="btn" data-a="closeModal">إغلاق</button></div></div></div>`}
+function closeModal(){$('#modal').innerHTML=''}
+function showCred(email,pw){showModal(`<h3>بيانات الدخول المؤقتة</h3><p class="mut">سلّمها للمستخدم الآن؛ لن تظهر مرة أخرى، وسيُلزم بتغييرها عند أول دخول.</p><div class="mut">البريد</div><div class="cred">${esc(email)}</div><div class="mut">كلمة المرور المؤقتة</div><div class="cred">${esc(pw)}</div>`)}
+function printHTML(title,body){
+  const w=window.open('','_blank');if(!w){toast('اسمح بالنوافذ المنبثقة للطباعة','err');return}
+  w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;margin:36px;color:#111;line-height:1.9}h1{font-size:21px;border-bottom:2px solid #111;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid #888;padding:6px 8px;text-align:right;font-size:13px}.sig{margin-top:60px;display:flex;justify-content:space-between}.meta{color:#444;font-size:13px}</style></head><body>${body}</body></html>`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),350);
+}
+
+/* ================= تعريف نماذج الجداول البسيطة (CRUD) ================= */
+const cats=()=>{const l=getSet('budget',DEFAULT_BUDGET).map(b=>b.cat).concat(['إيرادات','أخرى']);return l.filter((x,i)=>l.indexOf(x)===i)};
+const FORMS={
+ transactions:{label:'حركة مالية',p:'TRX',defaults:()=>({date:today(),type:'مصروف'}),
+  fields:[{k:'date',l:'التاريخ',t:'date'},{k:'type',l:'النوع',t:'select',o:['إيراد','مصروف']},{k:'category',l:'البند',t:'select',o:cats},{k:'desc',l:'الوصف'},{k:'amount',l:'المبلغ (ر.س)',t:'number'}],
+  cols:[['التاريخ',r=>r.date],['النوع',r=>tag(r.type)],['البند',r=>esc(r.category)],['الوصف',r=>esc(r.desc)],['المبلغ',r=>money(r.amount)]]},
+ investors:{label:'مستثمر',p:'INV',defaults:()=>({type:'صندوق',stage:'تواصل أولي'}),
+  fields:[{k:'name',l:'الاسم',req:1},{k:'type',l:'النوع',t:'select',o:['صندوق','مستثمر ملائكي','مكتب عائلي','أخرى']},{k:'ticket',l:'قيمة التذكرة (ر.س)',t:'number'},{k:'stage',l:'المرحلة',t:'select',o:ST_INV},{k:'contact',l:'جهة الاتصال'},{k:'notes',l:'ملاحظات',t:'area'}],
+  cols:[['الاسم',r=>esc(r.name)],['النوع',r=>esc(r.type)],['التذكرة',r=>money(r.ticket)],['المرحلة',r=>sel('investors',r.id,'stage',ST_INV,r.stage)],['الاتصال',r=>esc(r.contact)]]},
+ deals:{label:'صفقة مصنع',p:'DL',defaults:()=>({stage:'تواصل أولي'}),
+  pre:v=>{if(!v.annualValue)v.annualValue=v.machines*CFG.PER_MACHINE;return v},
+  fields:[{k:'client',l:'المصنع / العميل',req:1},{k:'sector',l:'القطاع'},{k:'machines',l:'عدد الماكينات الحرجة',t:'number'},{k:'annualValue',l:'القيمة السنوية (0 = الماكينات × 4٬500 تلقائياً)',t:'number'},{k:'stage',l:'المرحلة',t:'select',o:ST_DEAL},{k:'owner',l:'المسؤول'},{k:'notes',l:'ملاحظات',t:'area'}],
+  cols:[['المصنع',r=>esc(r.client)],['القطاع',r=>esc(r.sector)],['الماكينات',r=>fmt(r.machines)],['القيمة السنوية',r=>money(r.annualValue)],['المرحلة',r=>sel('deals',r.id,'stage',ST_DEAL,r.stage)],['المسؤول',r=>esc(r.owner)]]},
+ goals:{label:'هدف',p:'GL',defaults:()=>({progress:0}),
+  fields:[{k:'title',l:'الهدف',req:1,w:1},{k:'owner',l:'المسؤول'},{k:'progress',l:'الإنجاز %',t:'number'},{k:'deadline',l:'الموعد',t:'date'}],
+  cols:[['الهدف',r=>esc(r.title)],['المسؤول',r=>esc(r.owner)],['الإنجاز',r=>`<div style="min-width:120px">${bar([r.progress])}<small class="mut">${fmt(r.progress)}%</small></div>`],['الموعد',r=>r.deadline]]},
+ decisions:{label:'قرار',p:'DC',defaults:()=>({date:today(),status:'معلّق'}),
+  fields:[{k:'date',l:'التاريخ',t:'date'},{k:'title',l:'القرار',w:1,req:1},{k:'dept',l:'الإدارة'},{k:'status',l:'الحالة',t:'select',o:['معلّق','معتمد','مرفوض','منفذ']},{k:'by',l:'صاحب القرار'}],
+  cols:[['التاريخ',r=>r.date],['القرار',r=>esc(r.title)],['الإدارة',r=>esc(r.dept)],['الحالة',r=>sel('decisions',r.id,'status',['معلّق','معتمد','مرفوض','منفذ'],r.status)],['بواسطة',r=>esc(r.by)]]},
+ iot_devices:{label:'حساس / بوابة',p:'IOT',defaults:()=>({kind:'حساس',status:'متصل',readOnlyIsolated:true,edgeBuffer:true,lastPing:today()}),
+  fields:[{k:'serial',l:'الرقم التسلسلي',req:1,ltr:1},{k:'kind',l:'النوع',t:'select',o:['حساس','بوابة']},{k:'client',l:'المصنع / الموقع'},{k:'equipment',l:'المعدة المستهدفة',t:'select',o:['مضخة','محرك','كمبروسر','مولد','أخرى']},{k:'sensorType',l:'نوع القياس',t:'select',o:['اهتزاز','حرارة','تيار كهربائي','اهتزاز + حرارة']},{k:'protocol',l:'بروتوكول الاتصال',ltr:1},{k:'gatewayId',l:'معرّف البوابة',ltr:1},{k:'status',l:'الحالة',t:'select',o:IOT_ST},{k:'lastPing',l:'آخر اتصال',t:'date'},{k:'readOnlyIsolated',l:'معزول (قراءة فقط Read-Only)',t:'check'},{k:'edgeBuffer',l:'تخزين مؤقت عند انقطاع الإنترنت',t:'check'}],
+  cols:[['السيريال',r=>`<span dir="ltr">${esc(r.serial)}</span>`],['النوع',r=>esc(r.kind)],['الموقع',r=>esc(r.client)],['المعدة',r=>esc(r.equipment)],['القياس',r=>esc(r.sensorType)],['البروتوكول',r=>esc(r.protocol)],['بوابة',r=>esc(r.gatewayId)],['عزل',r=>r.readOnlyIsolated?tag('قراءة فقط'):tag('غير معزول')],['تخزين مؤقت',r=>r.edgeBuffer?'نعم':'لا'],['الحالة',r=>sel('iot_devices',r.id,'status',IOT_ST,r.status)],['آخر اتصال',r=>r.lastPing]]},
+ tech_sprints:{label:'مهمة هندسية',p:'SPR',defaults:()=>({sprint:'MVP',area:'العتاد',status:'لم تبدأ',progress:0}),
+  fields:[{k:'sprint',l:'الإصدار / السبرنت'},{k:'title',l:'المهمة',req:1,w:1},{k:'area',l:'المرحلة',t:'select',o:['العتاد','السحابة','لوحة التحكم','الذكاء الاصطناعي']},{k:'assignee',l:'المهندس'},{k:'repoUrl',l:'رابط GitHub',ltr:1},{k:'dueDate',l:'التسليم',t:'date'},{k:'progress',l:'الإنجاز %',t:'number'},{k:'status',l:'الحالة',t:'select',o:['لم تبدأ','قيد التنفيذ','مراجعة','مكتملة','متعثرة']}],
+  cols:[['الإصدار',r=>esc(r.sprint)],['المهمة',r=>esc(r.title)],['المرحلة',r=>esc(r.area)],['المهندس',r=>esc(r.assignee)],['الكود',r=>link(r.repoUrl)],['التسليم',r=>r.dueDate],['الإنجاز',r=>`<div style="min-width:90px">${bar([r.progress])}<small class="mut">${fmt(r.progress)}%</small></div>`],['الحالة',r=>tag(r.status)]]},
+ tech_incidents:{label:'بلاغ',p:'INC',defaults:()=>({date:today(),severity:'متوسط',category:'عطل تقني',status:'مفتوح'}),
+  fields:[{k:'date',l:'التاريخ',t:'date'},{k:'client',l:'العميل / الموقع'},{k:'severity',l:'الخطورة',t:'select',o:['حرج','مرتفع','متوسط','منخفض']},{k:'category',l:'التصنيف',t:'select',o:['عطل تقني','أمن سيبراني (OT)','اتصال','بيانات']},{k:'summary',l:'الملخص',t:'area'},{k:'rootCause',l:'السبب الجذري',t:'area'},{k:'resolution',l:'الإجراء التصحيحي',t:'area'},{k:'status',l:'الحالة',t:'select',o:['مفتوح','قيد المعالجة','مغلق']},{k:'owner',l:'المسؤول'}],
+  cols:[['التاريخ',r=>r.date],['الموقع',r=>esc(r.client)],['الخطورة',r=>tag(r.severity)],['التصنيف',r=>esc(r.category)],['الملخص',r=>esc(r.summary)],['السبب الجذري',r=>esc(r.rootCause)],['الإجراء',r=>esc(r.resolution)],['الحالة',r=>sel('tech_incidents',r.id,'status',['مفتوح','قيد المعالجة','مغلق'],r.status)]]},
+ cloud_costs:{label:'فاتورة سحابية',p:'CLD',defaults:()=>({month:today().slice(0,7),service:'استضافة'}),
+  fields:[{k:'month',l:'الشهر',t:'month'},{k:'provider',l:'المزوّد (AWS / Azure ...)'},{k:'service',l:'الخدمة',t:'select',o:['استضافة','قاعدة بيانات زمنية','ذكاء اصطناعي','شرائح اتصال','أخرى']},{k:'amount',l:'المبلغ (ر.س)',t:'number'},{k:'notes',l:'ملاحظات',t:'area'}],
+  cols:[['الشهر',r=>r.month],['المزوّد',r=>esc(r.provider)],['الخدمة',r=>esc(r.service)],['المبلغ',r=>money(r.amount)],['المالية',r=>r.postedToFinance?tag('مرحّل'):tag('غير مرحّل')],['ملاحظات',r=>esc(r.notes)]]}
+};
+function crudTable(key,rows,extra){
+  const F=FORMS[key];
+  return tbl(F.cols.map(c=>c[0]).concat(['']),rows.map(r=>`<tr>${F.cols.map(c=>`<td>${c[1](r)}</td>`).join('')}<td class="acts">${extra?extra(r):''}${btn(`edit|${key}|${esc(r.id)}`,'تعديل','sm')}${btn(`del|${key}|${esc(r.id)}`,'حذف','sm bad')}</td></tr>`));
+}
+const addBtn=key=>btn('add|'+key,'+ إضافة '+FORMS[key].label,'pri');
+
+/* ================= الحسابات ================= */
+function fin(){const tx=T('transactions');const inc=sum(tx.filter(t=>t.type==='إيراد'),'amount'),exp=sum(tx.filter(t=>t.type==='مصروف'),'amount');const opening=getSet('openingBalance',0),burn=getSet('burnCap',0);const cash=opening+inc-exp;return{inc,exp,opening,burn,cash,runway:burn>0?cash/burn:null}}
+function roundInfo(){const inv=T('investors'),target=getSet('roundTarget',4000000),val=getSet('valuation',20000000);const done=sum(inv.filter(i=>i.stage==='تم التحويل'),'ticket'),com=sum(inv.filter(i=>i.stage==='ملتزم'),'ticket');return{target,val,done,com,pctDone:target?done/target*100:0,pctCom:target?com/target*100:0}}
+const activeEmps=()=>T('employees').filter(e=>e.status==='نشط');
+const payrollOblig=()=>sum(activeEmps(),e=>e.basic+e.housing+e.transport);
+
+/* ================= صفحات الرئيس التنفيذي ================= */
+function pCDash(){
+  const f=fin(),r=roundInfo(),emps=activeEmps(),io=T('iot_devices'),up=io.filter(d=>d.status==='متصل').length;
+  const pipe=sum(T('deals').filter(d=>d.stage!=='خسارة'),'annualValue'),pend=T('decisions').filter(d=>d.status==='معلّق').length;
+  return head('لوحة القيادة التنفيذية')+`<div class="grid k">
+  ${kpi('رصيد الخزينة',money(f.cash),f.runway==null?'حدد سقف الحرق الشهري':'تغطية '+f.runway.toFixed(1)+' شهر','c_fin')}
+  ${kpi('إغلاق جولة التمويل',r.pctDone.toFixed(0)+'%',money(r.done)+' من '+money(r.target)+(r.com?' (+'+money(r.com)+' ملتزم)':''),'c_inv')}
+  ${kpi('قيمة مسار المصانع',money(pipe),T('deals').length+' صفقة','c_deals')}
+  ${kpi('الموظفون والتزام الرواتب',emps.length+' موظف',money(payrollOblig())+' شهرياً','h_emp')}
+  ${kpi('قرارات معلّقة',pend,'اضغط للمراجعة','c_goals')}
+  ${kpi('الحساسات الشغالة',up+' / '+io.length,io.length?(io.length-up)+' غير متصلة':'لا توجد حساسات','t_iot')}
+  </div>`+card('جولة التمويل',`<div class="mut" style="margin-bottom:6px">${money(r.target)} على تقييم ${money(r.val)}</div>${bar([r.pctDone],[r.pctCom,'b'])}<small class="mut">أخضر: محوَّل · أزرق: ملتزم</small>`);
+}
+function pCFin(){
+  const f=fin(),bud=getSet('budget',DEFAULT_BUDGET),exp=T('transactions').filter(t=>t.type==='مصروف');
+  const tot=sum(bud,'amount'),lines=bud.map(b=>{const a=sum(exp.filter(t=>t.category===b.cat),'amount');return{cat:b.cat,b:b.amount,a,p:b.amount?a/b.amount*100:0}});
+  const other=sum(exp.filter(t=>!bud.some(b=>b.cat===t.category)),'amount');
+  return head('المالية والتدفق النقدي',btn('printFin','طباعة التقرير المالي')+' '+btn('editFinSet','إعدادات الرصيد والحرق'))+`<div class="grid k">
+  ${kpi('الرصيد الافتتاحي',money(f.opening))}${kpi('الإيرادات',money(f.inc))}${kpi('المصروفات',money(f.exp))}${kpi('رصيد الخزينة',money(f.cash),f.runway==null?'سقف الحرق غير محدد':'مدى التغطية '+f.runway.toFixed(1)+' شهر')}</div>`+
+  card('الميزانية مقابل المنصرف الفعلي ('+money(tot)+')',tbl(['البند','الميزانية','المنصرف','الإنجاز'],lines.map(l=>tr([esc(l.cat),money(l.b),money(l.a),`<div style="min-width:140px">${bar([l.p,l.p>100?'w':''])}<small class="mut">${l.p.toFixed(0)}%</small></div>`])).concat(other?[tr(['غير مدرج بالميزانية','—',money(other),''])]:[])),btn('editBudget','تعديل الميزانية','sm'))+
+  card('الحركات المالية',crudTable('transactions',T('transactions').slice().sort((a,b)=>String(b.date).localeCompare(a.date)),r=>r.sourceRef?`<span class="tag" title="مرحّلة تلقائياً">آلي</span> `:''),addBtn('transactions'));
+}
+function pCInv(){
+  const r=roundInfo();
+  return head('المستثمرون وجولة التمويل',btn('editRound','تعديل الهدف والتقييم'))+card('تقدم الإغلاق',`<div class="grid k">${kpi('الهدف',money(r.target))}${kpi('التقييم',money(r.val))}${kpi('محوَّل',money(r.done),r.pctDone.toFixed(0)+'%')}${kpi('ملتزم',money(r.com),r.pctCom.toFixed(0)+'%')}</div>${bar([r.pctDone],[r.pctCom,'b'])}`)+
+  card('سجل المستثمرين',crudTable('investors',T('investors')),addBtn('investors'));
+}
+function pCDeals(){
+  const d=T('deals');
+  return head('صفقات المصانع والتجارب الميدانية')+`<div class="grid k">${kpi('إجمالي المسار',money(sum(d.filter(x=>x.stage!=='خسارة'),'annualValue')))}${kpi('عقود سنوية',money(sum(d.filter(x=>x.stage==='عقد سنوي'),'annualValue')),d.filter(x=>x.stage==='عقد سنوي').length+' عقد')}${kpi('الماكينات في المسار',fmt(sum(d.filter(x=>x.stage!=='خسارة'),'machines')))}</div>`+card('الصفقات',crudTable('deals',d),addBtn('deals'));
+}
+function pCGoals(){return head('القرارات التنفيذية والأهداف الاستراتيجية')+card('خارطة الأهداف',crudTable('goals',T('goals'),r=>btn(`gp|${esc(r.id)}|10`,'+10%','sm')+' '+btn(`gp|${esc(r.id)}|-10`,'-10%','sm')),addBtn('goals'))+card('سجل القرارات',crudTable('decisions',T('decisions').slice().sort((a,b)=>String(b.date).localeCompare(a.date))),addBtn('decisions'))}
+function pCOffers(){
+  const os=T('offers');
+  return head('اعتماد العروض الوظيفية وإصدارها')+card('العروض',tbl(['المرشح','المنصب','الراتب','السكن','الأسهم','المباشرة','الحالة','رد المتقدم',''],os.map(o=>tr([esc(o.candidateName),esc(o.title),money(o.salary),money(o.housing),o.equity+'%',o.startDate,tag(o.status),esc(o.applicantResponse),`<span class="acts">${o.status==='مسودة'?btn('sendOffer|'+esc(o.id),'إرسال للمرشح','sm pri'):''}${btn('editOffer|'+esc(o.id),'تعديل','sm')}${btn('printOffer|'+esc(o.id),'طباعة','sm')}${btn('del|offers|'+esc(o.id),'حذف','sm bad')}</span>`]))),btn('newOffer','+ عرض جديد','pri'));
+}
+
+/* ================= صفحات المدير التقني ================= */
+function pTDash(){
+  const io=T('iot_devices'),up=io.filter(d=>d.status==='متصل').length,down=io.filter(d=>d.status==='منقطع').length;
+  const crit=T('tech_incidents').filter(i=>i.severity==='حرج'&&i.status!=='مغلق').length;
+  const sp=T('tech_sprints'),prog=sp.length?sum(sp,'progress')/sp.length:0;
+  const mo=today().slice(0,7),cost=sum(T('cloud_costs').filter(c=>c.month===mo),'amount'),cap=getSet('cloudCap',0);
+  return head('اللوحة التقنية — منتج SIIP',btn('editCap','سقف التكلفة السحابية'))+`<div class="grid k">
+  ${kpi('الحساسات المتصلة',up+' / '+io.length,down+' منقطعة','t_iot')}${kpi('بلاغات حرجة مفتوحة',crit,'اضغط للمتابعة','t_inc')}
+  ${kpi('خطة أول ٩٠ يوماً',prog.toFixed(0)+'%',sp.length+' مهمة','t_sprints')}${kpi('التكلفة السحابية ('+mo+')',money(cost),cap?'من سقف '+money(cap):'السقف غير محدد','t_cloud')}</div>`+(cap?card('استهلاك السقف الشهري',bar([cost/cap*100,cost>cap?'w':''])+`<small class="mut">${(cost/cap*100).toFixed(0)}%</small>`):'');
+}
+const pTIot=()=>head('إدارة الحساسات والبوابات الميدانية')+card('الأجهزة',crudTable('iot_devices',T('iot_devices')),addBtn('iot_devices'));
+const pTSprints=()=>head('خارطة التطوير والمهام الهندسية')+card('المهام',crudTable('tech_sprints',T('tech_sprints')),addBtn('tech_sprints'));
+const pTInc=()=>head('بلاغات الأعطال والأمن السيبراني')+card('البلاغات',crudTable('tech_incidents',T('tech_incidents').slice().sort((a,b)=>String(b.date).localeCompare(a.date))),addBtn('tech_incidents'));
+function pTCloud(){return head('تكاليف البنية السحابية والتقنية')+card('الفواتير',crudTable('cloud_costs',T('cloud_costs'),r=>r.postedToFinance?'':btn('post|'+esc(r.id),'ترحيل للمالية','sm pri')),addBtn('cloud_costs'))}
+function pTEval(){
+  const cs=T('candidates').filter(c=>c.verdict==='اجتياز'),isCto=S.user.role==='cto';
+  return head('التقييم التقني للمرشحين')+card('المرشحون الذين اجتازوا فرز الموارد البشرية',tbl(['المرشح','المنصب','المرحلة','المهمة العملية','ملخص الحل وخطة ٩٠ يوماً','التوصية التقنية',''],cs.map(c=>tr([esc(c.name),esc(c.role),tag(c.stage),link(c.taskUrl)+(c.taskDate?`<br><small class="mut">${c.taskDate}</small>`:''),`<div style="max-width:340px">${nl(c.taskNotes)}</div>`,tag(c.techVerdict||'لم تُسجل')+(c.reviewerNotes?`<br><small>${esc(c.reviewerNotes)}</small>`:''),isCto?btn('techEval|'+esc(c.id),'تسجيل التوصية','sm pri'):''])))+(isCto?'':'<p class="mut">التوصية التقنية يسجلها المدير التقني.</p>'));
+}
+
+/* ================= صفحات الموارد البشرية ================= */
+function candFields(){return GATE_Q.map((q,i)=>({k:'g'+i,l:'بوابة '+(i+1)+': '+q,t:'check'}))}
+function pHCand(){
+  const hasOffer=id=>T('offers').some(o=>o.candidateId===id&&o.status==='مقبول من المرشح');
+  return head('منظومة تقييم المرشحين والفرز',btn('newCand','+ مرشح جديد','pri'))+card('المرشحون',tbl(['المرشح','المنصب','المرحلة','البوابة','الدرجة / ١٠٠','القرار','التوصية التقنية','المهمة',''],T('candidates').map(c=>tr([esc(c.name)+'<br><small class="mut">'+esc(c.email)+'</small>',esc(c.role),tag(c.stage),c.gatePass?tag('مجتاز'):tag('مستبعد'),fmt(c.totalScore),tag(c.verdict),tag(c.techVerdict||'—'),link(c.taskUrl),`<span class="acts">${btn('editCand|'+esc(c.id),'تقييم','sm')}${c.verdict==='اجتياز'&&c.stage==='فرز أولي'?btn('mkApp|'+esc(c.id),'تحويل لمتقدم','sm pri'):''}${hasOffer(c.id)&&c.stage!=='تم التعيين'?btn('toEmp|'+esc(c.id),'تحويل لموظف','sm pri'):''}${btn('del|candidates|'+esc(c.id),'حذف','sm bad')}</span>`])))+`<p class="mut">الاجتياز: ٨٥+ · الاحتياط: ٧٠–٨٤ · أقل من ٧٠ عدم اجتياز · أي بوابة غير مستوفاة = استبعاد تلقائي. تُحسب النتيجة على الخادم.</p>`);
+}
+function pHUsers(){
+  const isCeo=S.user.role==='ceo';
+  return head('إدارة المستخدمين والصلاحيات',btn('newUser','+ حساب جديد','pri'))+card('الحسابات',tbl(['الاسم','البريد','الدور','القسم','الحالة','كلمة مرور مؤقتة',''],T('users').map(u=>{const locked=u.role==='ceo'&&!isCeo;return tr([esc(u.name),`<span dir="ltr">${esc(u.email)}</span>`,esc(ROLE_AR[u.role]||u.role),esc(u.dept),u.active?tag('نشط'):tag('موقوف'),u.mustChange?tag('بانتظار التغيير'):'—',locked||u.id===S.user.id?'':`<span class="acts">${btn('toggleUser|'+esc(u.id),u.active?'إيقاف':'تفعيل','sm')}${btn('resetUser|'+esc(u.id),'إعادة تعيين كلمة المرور','sm')}</span>`])})));
+}
+function pHEmp(){
+  return head('ملفات الموظفين والخطابات الرسمية',btn('add|employees','+ موظف','pri'))+card('الموظفون',tbl(['الرقم','الاسم','المسمى','القسم','العقد','المباشرة','الأساسي','بدلات','حسميات','رصيد الإجازة','الحالة',''],T('employees').map(e=>tr([esc(e.id),esc(e.name)+'<br><small class="mut">'+esc(e.email)+'</small>',esc(e.title),esc(e.dept),esc(e.contract),e.joinDate,money(e.basic),money(e.housing+e.transport),money(e.deductions),fmt(e.leaveBalance),tag(e.status),`<span class="acts">${btn('edit|employees|'+esc(e.id),'تعديل','sm')}${btn('salLetter|'+esc(e.id),'خطاب راتب','sm')}${btn('del|employees|'+esc(e.id),'حذف','sm bad')}</span>`]))));
+}
+FORMS.employees={label:'موظف',p:'EMP',defaults:()=>({contract:'دوام كامل',status:'نشط',leaveBalance:21,joinDate:today()}),
+  fields:[{k:'name',l:'الاسم',req:1},{k:'email',l:'البريد',t:'email',req:1,ltr:1},{k:'title',l:'المسمى الوظيفي'},{k:'dept',l:'القسم'},{k:'contract',l:'نوع العقد',t:'select',o:['دوام كامل','دوام جزئي','عقد محدد المدة','تدريب']},{k:'joinDate',l:'تاريخ المباشرة',t:'date'},{k:'basic',l:'الراتب الأساسي',t:'number'},{k:'housing',l:'بدل السكن',t:'number'},{k:'transport',l:'بدل النقل',t:'number'},{k:'deductions',l:'التأمينات / الحسميات',t:'number'},{k:'leaveBalance',l:'رصيد الإجازات (يوم)',t:'number'},{k:'status',l:'الحالة',t:'select',o:['نشط','موقوف','منتهي']}],
+  idg:(v)=>{const n=T('employees').reduce((m,e)=>{const x=/^EMP-(\d+)$/.exec(e.id);return x?Math.max(m,+x[1]):m},0);return 'EMP-'+('000'+(n+1)).slice(-3)}};
+function pHReq(){
+  const rs=T('leaves').slice().reverse();
+  return head('الإجازات والسلف والاستئذان')+card('الطلبات',tbl(['الموظف','النوع','من','إلى','الأيام','المبلغ','السبب','الحالة','المراجع',''],rs.map(l=>tr([esc(l.empName),esc(l.type),l.fromDate,l.toDate,fmt(l.days),l.amount?money(l.amount):'—',esc(l.reason),tag(l.status),esc(l.reviewedBy),l.status==='قيد الانتظار'?`<span class="acts">${btn('review|'+esc(l.id)+'|معتمد','اعتماد','sm pri')}${btn('review|'+esc(l.id)+'|مرفوض','رفض','sm bad')}</span>`:''])))+'<p class="mut">اعتماد الإجازة السنوية يخصم الرصيد تلقائياً، واعتماد السلفة يُرحَّل للخصم في مسيّر شهرها.</p>');
+}
+function pHAtt(){
+  const d=S.flt.attDate||'',rows=T('attendance').filter(a=>!d||a.date===d).slice().sort((a,b)=>String(b.date).localeCompare(a.date)).slice(0,300);
+  return head('الحضور والانصراف',btn('addAtt','+ قيد يدوي (مهمة ميدانية)','pri'))+card('السجل',`<label style="max-width:220px;margin-bottom:10px">تصفية بالتاريخ<input type="date" value="${esc(d)}" data-c="attFilter"></label>`+tbl(['الموظف','التاريخ','حضور','انصراف','الساعات','الحالة',''],rows.map(a=>tr([esc(a.empName),a.date,a.checkIn||'—',a.checkOut||'—',fmt(a.hours),tag(a.status),btn('del|attendance|'+esc(a.id),'حذف','sm bad')]))));
+}
+function pHPay(){
+  const m=S.flt.payMonth||today().slice(0,7);
+  return head('مسيّر الرواتب الشهري')+card('توليد مسيّر',`<div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><label>الشهر<input type="month" value="${m}" data-c="payMonth"></label>${btn('genPay','توليد المسيّر','pri')}</div><p class="mut">يُولَّد من الموظفين النشطين مع خصم السلف المعتمدة في نفس الشهر.</p>`)+
+  card('المسيّرات',tbl(['الشهر','الإجمالي','السلف','الصافي','الحالة',''],T('payrolls').slice().sort((a,b)=>String(b.month).localeCompare(a.month)).map(p=>tr([p.month,money(p.grossTotal),money(p.advancesTotal),money(p.netTotal),tag(p.status),`<span class="acts">${btn('viewPay|'+esc(p.id),'عرض / طباعة','sm')}${p.status==='مسودة'?btn('payOk|'+esc(p.id),'اعتماد','sm pri')+btn('del|payrolls|'+esc(p.id),'حذف','sm bad'):''}${p.status==='معتمد'?btn('payPost|'+esc(p.id),'ترحيل للمالية','sm pri'):''}</span>`]))));
+}
+const pHLog=()=>head('سجل النشاط والدخول')+card('آخر العمليات',tbl(['الوقت','المستخدم','الدور','العملية'],T('activities').slice().reverse().slice(0,300).map(a=>tr([a.time,esc(a.user),esc(ROLE_AR[a.role]||a.role),esc(a.action)]))));
+
+/* ================= صفحات الموظف ================= */
+function pEDash(){
+  const e=mine('employees')[0],att=mine('attendance').find(a=>a.date===today()),rq=mine('leaves').slice().reverse().slice(0,5);
+  return head('لوحتي')+`<div class="grid k">${kpi('رصيد الإجازات',e?fmt(e.leaveBalance)+' يوم':'—',e?'':'لا يوجد ملف موظف','e_req')}${kpi('دوام اليوم',att?(att.checkOut?'انصرفت '+att.checkOut:'حضرت '+att.checkIn):'لم تسجّل بعد',att?fmt(att.hours)+' ساعة':'','e_att')}${kpi('طلباتي المعلقة',mine('leaves').filter(l=>l.status==='قيد الانتظار').length,'','e_req')}</div>`+card('آخر طلباتي',tbl(['النوع','من','إلى','الحالة'],rq.map(l=>tr([esc(l.type),l.fromDate,l.toDate,tag(l.status)]))));
+}
+function pEAtt(){
+  const att=mine('attendance').find(a=>a.date===today());
+  return head('بصمة الحضور والانصراف')+card('اليوم — '+today(),`<div class="acts">${btn('checkin','تسجيل الحضور','pri')}${btn('checkout','تسجيل الانصراف')}</div><p class="mut">${att?('الحضور: '+att.checkIn+(att.checkOut?' · الانصراف: '+att.checkOut+' · '+fmt(att.hours)+' ساعة':'')):'لم تسجّل حضورك اليوم'}</p>`)+
+  card('سجل حضوري',tbl(['التاريخ','حضور','انصراف','الساعات','الحالة'],mine('attendance').slice().sort((a,b)=>String(b.date).localeCompare(a.date)).map(a=>tr([a.date,a.checkIn||'—',a.checkOut||'—',fmt(a.hours),tag(a.status)]))));
+}
+const pEReq=()=>head('طلباتي',btn('newReq','+ طلب جديد','pri'))+card('الطلبات',tbl(['النوع','من','إلى','الأيام','المبلغ','الحالة','راجعه'],mine('leaves').slice().reverse().map(l=>tr([esc(l.type),l.fromDate,l.toDate,fmt(l.days),l.amount?money(l.amount):'—',tag(l.status),esc(l.reviewedBy)]))));
+function slips(){const out=[];T('payrolls').forEach(p=>{if(p.status==='مسودة')return;let it=[];try{it=JSON.parse(p.itemsJson)}catch(e){}const x=it.find(i=>lc(i.email)===lc(S.user.email));if(x)out.push({month:p.month,x})});return out.sort((a,b)=>b.month.localeCompare(a.month))}
+function pEPay(){
+  const e=mine('employees')[0];
+  return head('رواتبي وخطاباتي',e?btn('salLetter|'+esc(e.id),'طباعة خطاب تعريف بالراتب'):'')+(e?card('راتبي المسجّل',`<dl class="kv"><dt>الأساسي</dt><dd>${money(e.basic)}</dd><dt>بدل السكن</dt><dd>${money(e.housing)}</dd><dt>بدل النقل</dt><dd>${money(e.transport)}</dd><dt>الحسميات</dt><dd>${money(e.deductions)}</dd><dt>الإجمالي</dt><dd><b>${money(e.basic+e.housing+e.transport)}</b></dd></dl>`):card('الراتب','<p class="mut">لا يوجد ملف موظف لحسابك.</p>'))+
+  card('قسائم الرواتب المعتمدة',tbl(['الشهر','الإجمالي','الحسميات','السلف','الصافي',''],slips().map(s=>tr([s.month,money(s.x.gross),money(s.x.deductions),money(s.x.advance),`<b>${money(s.x.net)}</b>`,btn('slip|'+s.month,'طباعة','sm')]))));
+}
+
+/* ================= صفحات المتقدم ================= */
+const myCand=()=>T('candidates')[0];
+function pAStatus(){
+  const c=myCand();if(!c)return head('حالة الطلب')+card('الطلب','<p class="mut">لا يوجد طلب مرتبط بحسابك.</p>');
+  const steps=ST_CAND.slice(0,4),i=steps.indexOf(c.stage);
+  let msg='';
+  if(c.stage==='نعتذر عن عدم القبول')msg='<p>نشكرك على اهتمامك وعلى وقتك. نعتذر عن عدم المتابعة معك في هذه المرحلة، ونتمنى لك التوفيق.</p>';
+  else if(c.stage==='تم التعيين')msg='<p>مبروك! تم تعيينك. سيتواصل معك فريق الموارد البشرية للمباشرة.</p>';
+  else if(c.stage==='مطلوب المهمة العملية')msg='<p>المطلوب منك الآن: تسليم المهمة العملية.</p>'+btn('go|a_task','تسليم المهمة','pri');
+  else if(c.stage==='عرض وظيفي')msg=btn('go|a_offer','عرض العرض الوظيفي','pri');
+  return head('حالة الطلب')+card(esc(c.role||'الوظيفة'),`<div class="steps">${steps.map((s,k)=>`<span class="${c.stage==='تم التعيين'||k<i?'d':k===i?'c':''}">${s}</span>`).join('')}</div>${c.stage==='نعتذر عن عدم القبول'||c.stage==='تم التعيين'?tag(c.stage):''}${msg}`);
+}
+function pATask(){
+  const c=myCand();if(!c)return head('المهمة العملية')+card('المهمة','<p class="mut">لا يوجد طلب مرتبط بحسابك.</p>');
+  const open=c.stage==='مطلوب المهمة العملية'||c.stage==='مراجعة تقنية';
+  return head('تسليم المهمة العملية')+card('المهمة',(c.taskUrl?`<p>آخر تسليم: ${link(c.taskUrl)} <span class="mut">— ${esc(c.taskDate)}</span></p><div class="card" style="background:var(--card2)">${nl(c.taskNotes)}</div>`:'<p class="mut">لم تسلّم بعد.</p>')+(open?btn('submitTask',c.taskUrl?'تحديث التسليم':'تسليم المهمة','pri'):'<p class="mut">التسليم غير متاح في مرحلتك الحالية.</p>'));
+}
+function pAOffer(){
+  const o=T('offers')[0];if(!o)return head('العرض الوظيفي')+card('العرض','<p class="mut">لا يوجد عرض وظيفي بعد.</p>');
+  return head('العرض الوظيفي')+card(esc(o.title),`<dl class="kv"><dt>الراتب الأساسي</dt><dd>${money(o.salary)}</dd><dt>بدل السكن</dt><dd>${money(o.housing)}</dd><dt>التأمين</dt><dd>${esc(o.insurance)||'—'}</dd><dt>حصة الأسهم</dt><dd>${o.equity}% — استحقاق ٤ سنوات بمنحدر سنة</dd><dt>تاريخ المباشرة</dt><dd>${o.startDate}</dd><dt>الحالة</dt><dd>${tag(o.status)}</dd>${o.applicantResponse?`<dt>ردّك</dt><dd>${esc(o.applicantResponse)}</dd>`:''}</dl>`+(o.status==='مرسل للمرشح'?`<div class="acts" style="margin-top:12px">${btn('offerAnswer|'+esc(o.id)+'|accept','قبول العرض','pri')}${btn('offerAnswer|'+esc(o.id)+'|modify','طلب تعديل')}${btn('offerAnswer|'+esc(o.id)+'|decline','اعتذار','bad')}</div>`:''));
+}
+
+/* ================= الحساب ================= */
+function pwCard(forced){return card('تغيير كلمة المرور',`${forced?'<p class="tag warn">استخدمت كلمة مرور مؤقتة؛ يجب تغييرها قبل المتابعة.</p>':''}<form id="pf" class="fg1" style="max-width:380px"><label>كلمة المرور الحالية<input name="cur" type="password" required autocomplete="current-password" dir="ltr"></label><label>كلمة المرور الجديدة (٨ أحرف على الأقل، حرف ورقم)<input name="nw" type="password" required autocomplete="new-password" dir="ltr"></label><label>تأكيد كلمة المرور<input name="cf" type="password" required autocomplete="new-password" dir="ltr"></label><button class="btn pri" type="submit">تغيير</button></form>`)}
+const pAcc=()=>head('حسابي')+card('بياناتي',`<dl class="kv"><dt>الاسم</dt><dd>${esc(S.user.name)}</dd><dt>البريد</dt><dd dir="ltr" style="text-align:right">${esc(S.user.email)}</dd><dt>الدور</dt><dd>${esc(ROLE_AR[S.user.role])}</dd></dl>`)+pwCard(false);
+
+/* ================= التنقل والعرض ================= */
+const NAV=[
+ ['c_dash','لوحة القيادة',['ceo'],'التنفيذي',pCDash],['c_fin','المالية والتدفق النقدي',['ceo'],'التنفيذي',pCFin],['c_inv','المستثمرون والجولة',['ceo'],'التنفيذي',pCInv],['c_deals','صفقات المصانع',['ceo'],'التنفيذي',pCDeals],['c_goals','الأهداف والقرارات',['ceo'],'التنفيذي',pCGoals],['c_offers','العروض الوظيفية',['ceo'],'التنفيذي',pCOffers],
+ ['t_dash','اللوحة التقنية',['ceo','cto'],'التقني',pTDash],['t_iot','الحساسات والبوابات',['ceo','cto'],'التقني',pTIot],['t_sprints','خارطة التطوير',['ceo','cto'],'التقني',pTSprints],['t_inc','الأعطال والأمن',['ceo','cto'],'التقني',pTInc],['t_cloud','التكاليف السحابية',['ceo','cto'],'التقني',pTCloud],['t_eval','التقييم التقني للمرشحين',['ceo','cto'],'التقني',pTEval],
+ ['h_cand','تقييم المرشحين',['ceo','hr'],'الموارد البشرية',pHCand],['h_users','المستخدمون والصلاحيات',['ceo','hr'],'الموارد البشرية',pHUsers],['h_emp','ملفات الموظفين',['ceo','hr'],'الموارد البشرية',pHEmp],['h_req','الإجازات والسلف',['ceo','hr'],'الموارد البشرية',pHReq],['h_att','الحضور والانصراف',['ceo','hr'],'الموارد البشرية',pHAtt],['h_pay','مسيّر الرواتب',['ceo','hr'],'الموارد البشرية',pHPay],['h_log','سجل النشاط',['ceo','hr'],'الموارد البشرية',pHLog],
+ ['e_dash','لوحتي',['cto','hr','employee'],'شؤوني',pEDash],['e_att','بصمة الحضور',['cto','hr','employee'],'شؤوني',pEAtt],['e_req','طلباتي',['cto','hr','employee'],'شؤوني',pEReq],['e_pay','رواتبي وخطاباتي',['cto','hr','employee'],'شؤوني',pEPay],
+ ['a_status','حالة الطلب',['applicant'],'طلبي',pAStatus],['a_task','المهمة العملية',['applicant'],'طلبي',pATask],['a_offer','العرض الوظيفي',['applicant'],'طلبي',pAOffer],
+ ['acc','حسابي',['ceo','cto','hr','employee','applicant'],'الحساب',pAcc]
+];
+const navFor=()=>NAV.filter(n=>n[2].includes(S.user.role));
+function shell(content,nav){
+  let g='',h='';
+  if(nav)navFor().forEach(n=>{if(n[3]!==g){g=n[3];h+=`<div class="ng">${g}</div>`}h+=`<a class="${S.page===n[0]?'on':''}" data-a="go|${n[0]}">${n[1]}</a>`});
+  return `<div class="shell"><aside class="nav"><div class="brand">${CFG.COMPANY}</div>${h}<div class="me"><b>${esc(S.user.name)}</b><br>${esc(ROLE_AR[S.user.role])}<br><br>${btn('refresh','تحديث البيانات','sm')} ${btn('logout','خروج','sm bad')}</div></aside><main>${nav?`<button class="btn mb" data-a="menu" style="margin-bottom:10px">☰ القائمة</button>`:''}${content}</main></div>`;
+}
+function render(){
+  const app=$('#app');
+  if(!S.user){app.innerHTML=`<form class="login" id="lf"><h2>${CFG.COMPANY}</h2><p class="mut">منصة سيب الموحدة — تسجيل الدخول</p><div class="fg1"><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="username" dir="ltr"></label><label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" dir="ltr"></label><button class="btn pri" type="submit">دخول</button></div></form>`;return}
+  if(S.user.mustChange){app.innerHTML=shell(head('تغيير كلمة المرور')+pwCard(true),false);return}
+  const nav=navFor();if(!nav.some(n=>n[0]===S.page))S.page=nav[0][0];
+  const n=nav.find(x=>x[0]===S.page);
+  let html;try{html=n[4]()}catch(e){console.error(e);html=card('خطأ','<p class="mut">تعذر عرض الصفحة: '+esc(e.message)+'</p>')}
+  app.innerHTML=shell(html,true);
+}
+
+/* ================= الإجراءات ================= */
+const run=async f=>{try{await f()}catch(e){toast(e.message,'err')}render()};
+const A={
+ go(p){S.page=p;document.body.classList.remove('menu');render();scrollTo(0,0)},
+ menu(){document.body.classList.toggle('menu')},
+ closeModal,ovClose(el,e){if(e.target===el)closeModal()},
+ logout(){logout(false)},
+ refresh(){run(async()=>{await pull();toast('تم التحديث')})},
+ add(key){const F=FORMS[key];openForm('إضافة '+F.label,F.fields,F.defaults?F.defaults():{},async v=>{if(F.pre)v=F.pre(v);await save(key,Object.assign({},v,{id:F.idg?F.idg(v):uid(F.p)}))})},
+ edit(key,id){const F=FORMS[key],ex=byId(key,id);if(!ex)return;openForm('تعديل '+F.label,F.fields,ex,async v=>{if(F.pre)v=F.pre(v,ex);await save(key,Object.assign({},ex,v))})},
+ del(key,id){if(!confirm('تأكيد الحذف؟'))return;run(()=>api('remove',{key,id}))},
+ async set(key,id,field,val){const ex=byId(key,id);if(!ex)return;await run(()=>save(key,Object.assign({},ex,{[field]:val})))},
+ gp(id,d){const g=byId('goals',id);run(()=>save('goals',Object.assign({},g,{progress:Math.max(0,Math.min(100,g.progress+Number(d)))})))},
+ post(id){run(async()=>{await api('cloud_post',{id});toast('تم الترحيل إلى المالية')})},
+ editFinSet(){openForm('إعدادات الخزينة',[{k:'openingBalance',l:'الرصيد الافتتاحي (ر.س)',t:'number'},{k:'burnCap',l:'سقف الحرق الشهري (ر.س)',t:'number'}],{openingBalance:getSet('openingBalance',0),burnCap:getSet('burnCap',0)},async v=>{await putSet('openingBalance',v.openingBalance);await putSet('burnCap',v.burnCap)})},
+ editBudget(){const b=getSet('budget',DEFAULT_BUDGET);openForm('تعديل الميزانية التأسيسية',b.map((x,i)=>({k:'b'+i,l:x.cat,t:'number'})),Object.fromEntries(b.map((x,i)=>['b'+i,x.amount])),async v=>{await putSet('budget',b.map((x,i)=>({cat:x.cat,amount:v['b'+i]})))})},
+ editRound(){openForm('جولة التمويل',[{k:'roundTarget',l:'هدف الجولة (ر.س)',t:'number'},{k:'valuation',l:'التقييم (ر.س)',t:'number'}],{roundTarget:getSet('roundTarget',4000000),valuation:getSet('valuation',20000000)},async v=>{await putSet('roundTarget',v.roundTarget);await putSet('valuation',v.valuation)})},
+ editCap(){openForm('سقف التكلفة السحابية الشهري',[{k:'cloudCap',l:'السقف (ر.س)',t:'number'}],{cloudCap:getSet('cloudCap',0)},v=>putSet('cloudCap',v.cloudCap))},
+ printFin(){const f=fin(),bud=getSet('budget',DEFAULT_BUDGET),exp=T('transactions').filter(t=>t.type==='مصروف');
+  printHTML('التقرير المالي',`<h1>${CFG.COMPANY} — التقرير المالي</h1><p class="meta">بتاريخ ${today()}</p><table><tr><th>الرصيد الافتتاحي</th><td>${money(f.opening)}</td><th>الإيرادات</th><td>${money(f.inc)}</td></tr><tr><th>المصروفات</th><td>${money(f.exp)}</td><th>رصيد الخزينة</th><td>${money(f.cash)}</td></tr></table><h3>الميزانية مقابل المنصرف</h3><table><tr><th>البند</th><th>الميزانية</th><th>المنصرف</th></tr>${bud.map(b=>`<tr><td>${esc(b.cat)}</td><td>${money(b.amount)}</td><td>${money(sum(exp.filter(t=>t.category===b.cat),'amount'))}</td></tr>`).join('')}</table><h3>الحركات</h3><table><tr><th>التاريخ</th><th>النوع</th><th>البند</th><th>الوصف</th><th>المبلغ</th></tr>${T('transactions').map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${esc(t.category)}</td><td>${esc(t.desc)}</td><td>${money(t.amount)}</td></tr>`).join('')}</table>`)},
+ /* العروض */
+ newOffer(){A.editOffer()},
+ editOffer(id){
+  const ex=id?byId('offers',id):null;
+  const pool=T('candidates').filter(c=>c.verdict==='اجتياز'&&c.techVerdict!=='رفض تقني');
+  const opts=ex?[[ex.candidateId,ex.candidateName]]:pool.map(c=>[c.id,c.name+' — '+c.role]);
+  if(!opts.length){toast('لا يوجد مرشحون مؤهلون للعرض (يجب أن يجتازوا الفرز بلا رفض تقني)','err');return}
+  openForm(ex?'تعديل عرض':'عرض وظيفي جديد',[{k:'candidateId',l:'المرشح',t:'select',o:opts},{k:'title',l:'المنصب',req:1},{k:'salary',l:'الراتب الأساسي',t:'number'},{k:'housing',l:'بدل السكن',t:'number'},{k:'insurance',l:'التأمين (وصف)'},{k:'equity',l:'نسبة الأسهم %',t:'number'},{k:'startDate',l:'تاريخ المباشرة',t:'date'},{k:'status',l:'الحالة',t:'select',o:OFFER_ST}],ex||{status:'مسودة',title:'',equity:0},async v=>{
+   const c=byId('candidates',v.candidateId);const row=Object.assign({id:ex?ex.id:uid('OFR')},ex||{},v,{candidateName:c.name,candidateEmail:c.email});
+   await saveOffer(row,c)});
+ },
+ sendOffer(id){const o=byId('offers',id);run(async()=>{await saveOffer(Object.assign({},o,{status:'مرسل للمرشح'}),byId('candidates',o.candidateId));toast('تم إرسال العرض')})},
+ printOffer(id){const o=byId('offers',id);printHTML('عرض وظيفي',`<h1>${CFG.COMPANY} — عرض وظيفي رسمي</h1><p>السيد/ة <b>${esc(o.candidateName)}</b> المحترم/ة،</p><p>يسرّنا أن نعرض عليكم الانضمام إلى ${CFG.COMPANY} بوظيفة <b>${esc(o.title)}</b> وفق الشروط التالية:</p><table><tr><th>الراتب الأساسي الشهري</th><td>${money(o.salary)}</td></tr><tr><th>بدل السكن الشهري</th><td>${money(o.housing)}</td></tr><tr><th>التأمين الطبي</th><td>${esc(o.insurance)||'—'}</td></tr><tr><th>حصة الأسهم</th><td>${o.equity}% — تُستحق على ٤ سنوات بمنحدر (Cliff) سنة واحدة</td></tr><tr><th>تاريخ المباشرة</th><td>${o.startDate}</td></tr></table><p>هذا العرض خاضع لاستكمال إجراءات التعيين ونظام العمل المعمول به.</p><div class="sig"><div>الرئيس التنفيذي<br><br>.....................</div><div>موافقة المرشح<br><br>.....................</div></div>`)},
+ /* المرشحون */
+ newCand(){A.editCand()},
+ editCand(id){
+  const ex=id?byId('candidates',id):null,gate=(()=>{try{return JSON.parse(ex.gateJson)}catch(e){return []}})(),vals=Object.assign({stage:'فرز أولي'},ex||{});gate.forEach((g,i)=>vals['g'+i]=g);
+  openForm(ex?'تقييم مرشح':'مرشح جديد',[{k:'name',l:'الاسم',req:1},{k:'email',l:'البريد',t:'email',req:1,ltr:1},{k:'phone',l:'الجوال',ltr:1},{k:'role',l:'المنصب المتقدَّم له'}].concat(candFields(),[{k:'techScore',l:'العمق التقني (من ٣٠)',t:'number'},{k:'handsOnScore',l:'التنفيذ العملي (من ٢٥)',t:'number'},{k:'bizScore',l:'الحضور التجاري (من ١٥)',t:'number'},{k:'leadScore',l:'القيادة (من ١٥)',t:'number'},{k:'mindsetScore',l:'العقلية الريادية (من ١٥)',t:'number'},{k:'stage',l:'المرحلة',t:'select',o:ST_CAND},{k:'hrNotes',l:'ملاحظات الموارد البشرية',t:'area'}]),vals,async v=>{
+   const g=[0,1,2,3,4].map(i=>v['g'+i]===true);[0,1,2,3,4].forEach(i=>delete v['g'+i]);
+   const row=Object.assign({id:ex?ex.id:uid('CND')},ex||{},v,{gateJson:JSON.stringify(g)});await save('candidates',row)});
+ },
+ mkApp(id){run(async()=>{const j=await api('candidate_make_applicant',{id});if(j.tempPassword)showCred(j.user.email,j.tempPassword);else toast('الحساب موجود مسبقاً، تم تحديث المرحلة')})},
+ toEmp(id){if(!confirm('تحويل المرشح إلى ملف موظف؟'))return;run(async()=>{await api('candidate_to_employee',{id});toast('تم إنشاء ملف الموظف')})},
+ techEval(id){const c=byId('candidates',id);openForm('التوصية التقنية — '+esc(c.name),[{k:'techVerdict',l:'التوصية',t:'select',o:['','قبول تقني','رفض تقني']},{k:'reviewerNotes',l:'ملاحظات',t:'area'}],c,v=>save('candidates',Object.assign({},c,v)))},
+ /* المستخدمون */
+ newUser(){const roles=S.user.role==='ceo'?['cto','hr','employee','applicant','ceo']:['cto','hr','employee','applicant'];openForm('حساب جديد',[{k:'name',l:'الاسم',req:1},{k:'email',l:'البريد (شخصي أو وظيفي)',t:'email',req:1,ltr:1},{k:'role',l:'الدور',t:'select',o:roles.map(r=>[r,ROLE_AR[r]])},{k:'dept',l:'القسم'}],{role:'employee'},async v=>{const j=await api('user_create',v);closeModal();showCred(j.user.email,j.tempPassword)},'إنشاء')},
+ toggleUser(id){const u=byId('users',id);run(()=>api('user_toggle',{id,active:!u.active}))},
+ resetUser(id){if(!confirm('إعادة تعيين كلمة المرور؟ ستُلغى جلسات المستخدم.'))return;const u=byId('users',id);run(async()=>{const j=await api('user_reset',{id});showCred(u.email,j.tempPassword)})},
+ /* الطلبات والحضور */
+ newReq(){openForm('طلب جديد',[{k:'type',l:'النوع',t:'select',o:['إجازة سنوية','إجازة مرضية','سلفة','استئذان']},{k:'fromDate',l:'من (أو يوم الاستئذان)',t:'date'},{k:'toDate',l:'إلى',t:'date'},{k:'amount',l:'مبلغ السلفة (للسلف فقط)',t:'number'},{k:'reason',l:'السبب',t:'area'}],{type:'إجازة سنوية',fromDate:today(),toDate:today()},v=>api('request_submit',v),'إرسال')},
+ review(id,decision){run(async()=>{await api('leave_review',{id,decision});toast('تم '+decision)})},
+ checkin(){run(async()=>{await api('checkin');toast('تم تسجيل الحضور')})},
+ checkout(){run(async()=>{await api('checkout');toast('تم تسجيل الانصراف')})},
+ addAtt(){const em=T('employees');if(!em.length){toast('أضف موظفين أولاً','err');return}
+  openForm('قيد حضور يدوي',[{k:'empId',l:'الموظف',t:'select',o:em.map(e=>[e.id,e.name])},{k:'date',l:'التاريخ',t:'date'},{k:'checkIn',l:'الحضور',t:'time'},{k:'checkOut',l:'الانصراف',t:'time'},{k:'status',l:'الحالة',t:'select',o:['حاضر','مهمة ميدانية','غائب','إجازة']}],{date:today(),status:'مهمة ميدانية'},v=>{const e=byId('employees',v.empId);return save('attendance',{id:'ATT-'+e.id+'-'+v.date,empId:e.id,empName:e.name,email:e.email,date:v.date,checkIn:v.checkIn,checkOut:v.checkOut,hours:0,status:v.status})})},
+ /* الرواتب */
+ genPay(){run(async()=>{await api('payroll_generate',{month:S.flt.payMonth||today().slice(0,7)});toast('تم توليد المسيّر')})},
+ payOk(id){run(async()=>{await api('payroll_approve',{id});toast('تم الاعتماد')})},
+ payPost(id){if(!confirm('ترحيل المسيّر كمصروف في المالية؟'))return;run(async()=>{await api('payroll_post',{id});toast('تم الترحيل')})},
+ viewPay(id){const p=byId('payrolls',id);let it=[];try{it=JSON.parse(p.itemsJson)}catch(e){}
+  const html=`<h1>${CFG.COMPANY} — مسيّر رواتب ${esc(p.month)}</h1><p class="meta">الحالة: ${esc(p.status)}</p><table><tr><th>الموظف</th><th>الأساسي</th><th>السكن</th><th>النقل</th><th>الإجمالي</th><th>الحسميات</th><th>السلف</th><th>الصافي</th></tr>${it.map(i=>`<tr><td>${esc(i.name)}</td><td>${fmt(i.basic)}</td><td>${fmt(i.housing)}</td><td>${fmt(i.transport)}</td><td>${fmt(i.gross)}</td><td>${fmt(i.deductions)}</td><td>${fmt(i.advance)}</td><td>${fmt(i.net)}</td></tr>`).join('')}<tr><th colspan="4">الإجمالي</th><th>${fmt(p.grossTotal)}</th><th></th><th>${fmt(p.advancesTotal)}</th><th>${fmt(p.netTotal)}</th></tr></table><div class="sig"><div>مدير الموارد البشرية</div><div>الرئيس التنفيذي</div></div>`;
+  printHTML('مسيّر رواتب',html)},
+ slip(month){const s=slips().find(x=>x.month===month);if(!s)return;const x=s.x;printHTML('قسيمة راتب',`<h1>${CFG.COMPANY} — قسيمة راتب ${esc(month)}</h1><p>الموظف: <b>${esc(x.name)}</b></p><table><tr><th>الأساسي</th><td>${money(x.basic)}</td></tr><tr><th>بدل السكن</th><td>${money(x.housing)}</td></tr><tr><th>بدل النقل</th><td>${money(x.transport)}</td></tr><tr><th>الإجمالي</th><td>${money(x.gross)}</td></tr><tr><th>الحسميات</th><td>${money(x.deductions)}</td></tr><tr><th>السلف</th><td>${money(x.advance)}</td></tr><tr><th>الصافي</th><td><b>${money(x.net)}</b></td></tr></table>`)},
+ salLetter(id){const e=byId('employees',id);if(!e)return;const g=e.basic+e.housing+e.transport;printHTML('خطاب تعريف بالراتب',`<h1>${CFG.COMPANY} — خطاب تعريف بالراتب</h1><p class="meta">التاريخ: ${today()} · الرقم الوظيفي: ${esc(e.id)}</p><p>إلى من يهمه الأمر،</p><p>نفيد بأن السيد/ة <b>${esc(e.name)}</b> يعمل لدينا بوظيفة <b>${esc(e.title)}</b>${e.dept?' في '+esc(e.dept):''} بموجب عقد (${esc(e.contract)}) منذ تاريخ ${esc(e.joinDate)}، وهو/هي على رأس العمل حتى تاريخه، ويتقاضى الراتب التالي:</p><table><tr><th>الراتب الأساسي</th><td>${money(e.basic)}</td></tr><tr><th>بدل السكن</th><td>${money(e.housing)}</td></tr><tr><th>بدل النقل</th><td>${money(e.transport)}</td></tr><tr><th>إجمالي الراتب الشهري</th><td><b>${money(g)}</b></td></tr></table><p>أُعطي هذا الخطاب بناءً على طلبه/ها دون أدنى مسؤولية على الشركة تجاه أي جهة.</p><div class="sig"><div>مدير الموارد البشرية<br><br>.....................</div><div>ختم الشركة</div></div>`)},
+ /* المتقدم */
+ submitTask(){const c=myCand();openForm('تسليم المهمة العملية',[{k:'taskUrl',l:'رابط الملف (Google Drive أو GitHub — https)',ltr:1,req:1,w:1},{k:'sol',l:'ملخص الحل',t:'area',r:5},{k:'plan',l:'خطة أول ٩٠ يوماً',t:'area',r:5}],{taskUrl:c.taskUrl},async v=>{
+   if(!v.sol||!v.plan)throw new Error('اكتب ملخص الحل وخطة ٩٠ يوماً');
+   await api('applicant_task',{taskUrl:v.taskUrl,taskNotes:'ملخص الحل:\n'+v.sol+'\n\nخطة أول ٩٠ يوماً:\n'+v.plan});toast('تم التسليم')},'تسليم')},
+ offerAnswer(offerId,response){
+  if(response==='accept'){if(!confirm('تأكيد قبول العرض بشروطه؟'))return;run(async()=>{await api('offer_respond',{offerId,response});toast('تم تسجيل قبولك')});return}
+  openForm(response==='modify'?'طلب تعديل العرض':'الاعتذار عن العرض',[{k:'note',l:response==='modify'?'ما التعديل المطلوب؟':'سبب الاعتذار',t:'area',r:4}],{},v=>api('offer_respond',{offerId,response,note:v.note}),'إرسال')}
+};
+async function saveOffer(row,cand){
+  const ops=[{op:'save',key:'offers',row}];
+  if(row.status==='مرسل للمرشح'&&cand&&cand.stage!=='عرض وظيفي')ops.push({op:'save',key:'candidates',row:Object.assign({},cand,{stage:'عرض وظيفي'})});
+  await api('batch',{ops});
+}
+
+/* ================= الأحداث العامة ================= */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const [n,...a]=el.dataset.a.split('|');if(A[n])A[n](...a,el,e)});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el)return;const [n,...a]=el.dataset.c.split('|');
+  if(n==='set')A.set(a[0],a[1],a[2],el.value);
+  else if(n==='attFilter'){S.flt.attDate=el.value;render()}
+  else if(n==='payMonth'){S.flt.payMonth=el.value}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('submit',async e=>{
+  const f=e.target;
+  if(f.id==='lf'){e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;
+    try{const j=await api('login',{email:f.email.value,password:f.password.value});S.token=j.token;S.user=j.user;persist();S.page='';if(!S.user.mustChange)await pull();render()}
+    catch(err){toast(err.message,'err');b.disabled=false}}
+  else if(f.id==='pf'){e.preventDefault();
+    if(f.nw.value!==f.cf.value){toast('تأكيد كلمة المرور غير مطابق','err');return}
+    const b=f.querySelector('[type=submit]');b.disabled=true;
+    try{const j=await api('change_password',{current:f.cur.value,next:f.nw.value});S.token=j.token;S.user=j.user;persist();await pull();toast('تم تغيير كلمة المرور');render()}
+    catch(err){toast(err.message,'err');b.disabled=false}}
+});
+
+/* ================= الإقلاع ================= */
+(async function boot(){
+  try{const t=sessionStorage.getItem('siip_t'),u=sessionStorage.getItem('siip_u');
+    if(t&&u){S.token=t;S.user=JSON.parse(u);render();if(!S.user.mustChange)await pull()}}
+  catch(e){if(S.token)toast(e.message,'err')}
+  render();
+})();
+})();
+</script>
+</body>
+</html>
